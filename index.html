@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webbie</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jacquarda+Bastarda+9&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="homestyle.css">
+</head>
+
+<body>
+
+  <!-- <div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search..." />
+    <button id="searchButton">Search</button>
+</div> -->
+
+  <div class="scene">
+    <img id="bg-frame" class="layer" src="bg1.png" alt="background">
+    <img class="layer" src="rock.png" alt="rock">
+
+    <div class="task-tooltip" id="taskTooltip"></div>
+
+ <div class="intro-overlay" id="introOverlay">
+  <div class="intro-content">
+    <h1>What are you seeking to get done today?</h1>
+
+<form class="search-panel" id="searchForm">
+  <input
+    type="text"
+    id="searchInput"
+    autocomplete="off"
+    required
+    autofocus
+  >
+  <button id="searchButton" type="submit">Let's start</button>
+</form>
+
+  </div>
+</div>
+
+    
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: black;
+  overflow: hidden;
+  font-family: "Jacquarda Bastarda 9", serif;
+}
+
+.scene {
+  position: relative;
+  width: min(100vw, 150vh);
+  aspect-ratio: 900 / 600;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  object-fit: cover;
+}
+
+.intro-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+  background: rgba(0, 0, 0, 0.72);
+  box-sizing: border-box;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.intro-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-content {
+  width: min(760px, 100%);
+  text-align: center;
+}
+
+.intro-content h1 {
+  margin: 0 0 28px;
+  color: #fffb96;
+  font-family: "Jacquarda Bastarda 9", serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 1.05;
+  font-weight: 400;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+}
+
+.search-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  width: 100%;
+}
+
+#searchInput {
+  width: min(620px, 100%);
+  min-height: 64px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: #fffb96;
+  background: transparent;
+  box-shadow: none;
+  font-family: "Jacquarda Bastarda 9", serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 400;
+  caret-color: #fffb96;
+  text-align: center;
+}
+
+#searchInput::placeholder {
+  color: transparent;
+}
+
+#searchInput:focus {
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}
+
+#searchButton {
+  padding: 0;
+  border: 0;
+  color: #fffb96;
+  background: transparent;
+  box-shadow: none;
+  font-family: "Jacquarda Bastarda 9", serif;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+#searchButton:hover {
+  color: #fffdd0;
+  background: transparent;
+}
+
+#searchButton:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 640px) {
+  .intro-overlay {
+    padding: 22px;
+  }
+
+  #searchInput,
+  #searchButton {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.shared-hand {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  object-fit: cover;
+}
+
+.shared-hand:not(.my-hand) {
+  pointer-events: none;
+}
+
+.my-hand {
+  cursor: pointer;
+}
+
+.hand-zone {
+  position: absolute;
+  z-index: 2;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.hand-zone.my-hand-zone {
+  cursor: pointer;
+}
+
+.task-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: 8%;
+  z-index: 4;
+  max-width: min(680px, 86%);
+  transform: translateX(-50%);
+  color: #fffb96;
+  font-family: "Jacquarda Bastarda 9", serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.task-tooltip.visible {
+  opacity: 1;
+}
+
+
